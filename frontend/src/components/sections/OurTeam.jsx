@@ -17,6 +17,11 @@ const TEAM_MEMBERS = [
     name: 'James Mphandauyo',
     image: '/images/our_team/james_mphandauyo.jpg',
   },
+  {
+    id: 4,
+    name: 'Kelvin Kachepa',
+    image: '/images/our_team/kelvin_kachepa.jpg',
+  },
 ];
 
 export default function OurTeam() {
