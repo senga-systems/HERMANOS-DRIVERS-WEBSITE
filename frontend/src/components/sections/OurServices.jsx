@@ -85,7 +85,7 @@ const cardVariants = {
 
 export default function OurServices({ onSelectService }) {
   return (
-    <section id="services" className="py-20 lg:py-24 bg-[#070c32] text-white relative">
+    <section id="services" className="relative overflow-hidden py-20 lg:py-24 bg-[#070c32] text-white">
       {/* Subtle radial glow from top center */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-blue-900/20 blur-[100px] pointer-events-none" />
 

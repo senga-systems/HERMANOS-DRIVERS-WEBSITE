@@ -59,7 +59,6 @@ export default function App() {
         <Navbar
           activeTab={activeTab}
           onSelectTab={handleSelectTab}
-          onOpenBooking={() => navigateToQuote()}
         />
 
         {/* Main Content Sections with Framer Motion AnimatePresence Page Transitions */}
