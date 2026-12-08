@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
 const TEAM_MEMBERS = [
@@ -36,6 +36,7 @@ const TEAM_MEMBERS = [
 
 export default function OurTeam() {
   const [activeIndex, setActiveIndex] = useState(1);
+  const memberRefs = useRef([]);
   const activeMember = TEAM_MEMBERS[activeIndex];
 
   const handlePrev = () => {
@@ -45,6 +46,13 @@ export default function OurTeam() {
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % TEAM_MEMBERS.length);
   };
+
+  useEffect(() => {
+    const el = memberRefs.current[activeIndex];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  }, [activeIndex]);
 
   return (
     <section id="team" className="py-16 sm:py-24 bg-[#d9d9d9] text-[#070c32] overflow-hidden">
@@ -64,6 +72,9 @@ export default function OurTeam() {
               <button
                 type="button"
                 key={member.id}
+                ref={(el) => {
+                  memberRefs.current[idx] = el;
+                }}
                 onClick={() => setActiveIndex(idx)}
                 className={`cursor-pointer flex flex-col items-center flex-shrink-0 snap-center select-none transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-[#070c32] focus:ring-offset-2 focus:ring-offset-[#d9d9d9] rounded-t-full ${
                   isActive
@@ -73,41 +84,41 @@ export default function OurTeam() {
                 style={{ width: isActive ? '220px' : '175px' }}
                 aria-label={`View ${member.name}`}
               >
-              <div className="relative w-full flex flex-col items-center">
-                <div
-                  className={`relative w-full aspect-[3/4.2] rounded-t-full rounded-b-xl overflow-hidden transition-all duration-500 bg-gray-300 ${
-                    isActive ? 'shadow-2xl ring-2 ring-[#070c32]/20' : 'shadow-lg'
-                  }`}
-                >
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className={`w-full h-full object-cover object-top pointer-events-none transition-all duration-500 ${
-                      isActive ? 'grayscale-0' : 'grayscale'
+                <div className="relative w-full flex flex-col items-center">
+                  <div
+                    className={`relative w-full aspect-[3/4.2] rounded-t-full rounded-b-xl overflow-hidden transition-all duration-500 bg-gray-300 ${
+                      isActive ? 'shadow-2xl ring-2 ring-[#070c32]/20' : 'shadow-lg'
                     }`}
-                  />
+                  >
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className={`w-full h-full object-cover object-top pointer-events-none transition-all duration-500 ${
+                        isActive ? 'grayscale-0' : 'grayscale'
+                      }`}
+                    />
+                  </div>
                 </div>
-              </div>
 
-              <div className="text-center mt-3 sm:mt-4 flex flex-col items-center w-full px-1">
-                <h3
-                  className={`font-black tracking-tight transition-colors ${
-                    isActive ? 'text-base sm:text-lg text-[#070c32]' : 'text-xs sm:text-sm text-gray-700'
-                  }`}
-                >
-                  {member.name}
-                </h3>
-                <p
-                  className={`mt-1 text-[10px] sm:text-xs font-semibold leading-snug transition-colors ${
-                    isActive ? 'text-[#070c32]/80' : 'text-gray-600'
-                  }`}
-                >
-                  {member.role}
-                </p>
-                {isActive && (
-                  <span className="mt-2 block h-[3px] w-10 rounded-full bg-[#f19e02]" aria-hidden="true" />
-                )}
-              </div>
+                <div className="text-center mt-3 sm:mt-4 flex flex-col items-center w-full px-1">
+                  <h3
+                    className={`font-black tracking-tight transition-colors ${
+                      isActive ? 'text-base sm:text-lg text-[#070c32]' : 'text-xs sm:text-sm text-gray-700'
+                    }`}
+                  >
+                    {member.name}
+                  </h3>
+                  <p
+                    className={`mt-1 text-[10px] sm:text-xs font-semibold leading-snug transition-colors ${
+                      isActive ? 'text-[#070c32]/80' : 'text-gray-600'
+                    }`}
+                  >
+                    {member.role}
+                  </p>
+                  {isActive && (
+                    <span className="mt-2 block h-[3px] w-10 rounded-full bg-[#f19e02]" aria-hidden="true" />
+                  )}
+                </div>
               </button>
             );
           })}
