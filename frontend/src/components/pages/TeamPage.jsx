@@ -25,7 +25,7 @@ export default function TeamPage({ onOpenBooking, onNavigate }) {
         </div>
       </section>
 
-      {/* 2. Interactive Arch Carousel (The exact beloved design) */}
+      {/* 2. Team */}
       <OurTeam />
 
       {/* 3. Team Standards */}
